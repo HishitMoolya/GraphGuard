@@ -1,13 +1,28 @@
 # GraphGuard
 
-**Graph neural network research for financial transaction fraud detection.** GraphGuard is a reproducible academic research prototype, not a production fraud decision system. It includes a deterministic synthetic demo dataset, a temporal feature pipeline, tabular baselines, temporal entity graphs, optional PyTorch Geometric models, evaluation, explanations and a Streamlit dashboard.
+GraphGuard compares tabular classifiers and graph neural networks on the same chronological fraud-detection task. It builds links from earlier transactions to later ones and selects thresholds on validation data.
 
-[![CI](https://github.com/hishitm/GraphGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/hishitm/GraphGuard/actions/workflows/ci.yml)
+[![CI](https://github.com/HishitMoolya/GraphGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/HishitMoolya/GraphGuard/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![Live demo](https://img.shields.io/badge/demo-live-2ea44f)](https://graphguard-research.onrender.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Live demo:** [graphguard-research.onrender.com](https://graphguard-research.onrender.com/) · **Research notes:** [experiment log](docs/EXPERIMENT_LOG.md) · **Methodology:** [leakage and evaluation protocol](docs/METHODOLOGY.md)
+
+## What the experiment found
+
+On the [saved synthetic run](reports/synthetic_metrics_full.json), logistic regression ranked first by average precision. The 240-row test window contains only five labelled fraud cases. Moving a single case changes recall by 20 percentage points.
+
+| Model | Average precision | Fraud cases found | False alarms |
+| --- | ---: | ---: | ---: |
+| Logistic Regression | 0.092 | 2 / 5 | 23 |
+| Random Forest | 0.040 | 0 / 5 | 13 |
+| XGBoost | 0.031 | 0 / 5 | 23 |
+| GCN | 0.019 | 1 / 5 | 67 |
+| GraphSAGE | 0.038 | 0 / 5 | 11 |
+| GAT | 0.022 | 2 / 5 | 84 |
+
+The graph models did not improve ranking in this run. A useful next comparison would repeat the experiment across time windows and seeds while holding the input features and threshold policy fixed.
 
 ## Research question
 
@@ -169,28 +184,9 @@ Tests cover deterministic sample generation, train-only temporal preparation, ta
 
 The source code is licensed under MIT. Dataset terms are separate; the repository does not bundle IEEE-CIS or other restricted third-party raw data.
 
-## Suggested 15–25 page research report
-
-1. Abstract and research question (1 page)
-2. Fraud detection setting, class imbalance and temporal constraints (2 pages)
-3. Related work and graph-learning foundations (3–4 pages)
-4. Dataset provenance, licensing, label semantics and exploratory data quality (2 pages)
-5. Leakage-aware temporal split and graph construction (3 pages)
-6. Baseline and GNN architectures, objectives and training configuration (3 pages)
-7. Evaluation protocol, threshold policy and statistical uncertainty (2 pages)
-8. Results: ranking, operating points, confusion/error slices and ablations (3–4 pages)
-9. Explainability, limitations, ethics and deployment boundary (2 pages)
-10. Conclusion, reproducibility checklist and appendices (1–2 pages)
-
-Only include results generated and independently checked for the chosen real dataset; clearly label synthetic runs. Report random seeds, sample counts, software versions, split dates, graph parameters, class prevalence and confidence intervals. A useful next experiment is a plain tabular vs. graph ablation under identical temporal splits and thresholds, plus multiple temporal backtests.
-
-## Genuine references
+## References
 
 1. Thomas N. Kipf and Max Welling. “Semi-Supervised Classification with Graph Convolutional Networks.” *International Conference on Learning Representations (ICLR)*, 2017. [OpenReview paper](https://openreview.net/forum?id=SJU4ayYgl) · [arXiv:1609.02907](https://arxiv.org/abs/1609.02907).
 2. Will Hamilton, Zhitao Ying and Jure Leskovec. “Inductive Representation Learning on Large Graphs.” *Advances in Neural Information Processing Systems 30 (NeurIPS)*, 2017, pp. 1024–1034. [NeurIPS proceedings](https://proceedings.neurips.cc/paper/2017/hash/5dd9db5e033da9c6fb5ba83c7a7ebea9-Abstract.html).
 3. Petar Veličković et al. “Graph Attention Networks.” *International Conference on Learning Representations (ICLR)*, 2018. [OpenReview paper](https://openreview.net/forum?id=rJXMpikCZ).
 4. IEEE Computational Intelligence Society, “IEEE-CIS Fraud Detection,” Kaggle competition dataset and rules. [Dataset page](https://www.kaggle.com/competitions/ieee-fraud-detection/data) (access and use subject to Kaggle competition terms).
-
-## Screenshots
-
-The dashboard is interactive; its displayed values depend on the selected input and model. To capture a current screenshot, run the app locally and use your operating system's screenshot tool. Do not present a synthetic-data screenshot as a real-data result.

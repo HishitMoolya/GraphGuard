@@ -14,9 +14,9 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://graphguard-research.onrender.com/"
-Repository = "https://github.com/hishitm/GraphGuard"
-Documentation = "https://github.com/hishitm/GraphGuard/tree/main/docs"
-Issues = "https://github.com/hishitm/GraphGuard/issues"
+Repository = "https://github.com/HishitMoolya/GraphGuard"
+Documentation = "https://github.com/HishitMoolya/GraphGuard/tree/main/docs"
+Issues = "https://github.com/HishitMoolya/GraphGuard/issues"
 
 [project.optional-dependencies]
 gnn = ["torch>=2.2", "torch-geometric>=2.5"]
